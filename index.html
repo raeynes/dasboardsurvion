@@ -1,0 +1,1317 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#087fc4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SURVION">
+
+<title>SURVION TEAM 13</title>
+
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+
+<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+    --blue:#168dcc;
+    --blue2:#087bb9;
+    --light:#e9f7ff;
+    --dark:#17415d;
+    --muted:#7895a9;
+    --border:#d6edfa;
+    --green:#13ad78;
+    --red:#e45b65;
+    --shadow:0 10px 30px rgba(30,125,180,.09);
+}
+
+* {
+    box-sizing:border-box;
+}
+
+body {
+    margin:0;
+    font-family:"Segoe UI",Arial,sans-serif;
+    color:var(--dark);
+    background:
+        radial-gradient(circle at 10% 10%,#d7f1ff,transparent 32%),
+        linear-gradient(135deg,#f5fbff,#eaf7ff);
+    min-height:100vh;
+}
+
+header {
+    background:linear-gradient(115deg,#087bb9,#36b2e9);
+    color:white;
+    padding:18px 4%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    box-shadow:0 5px 20px #087bb933;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.brand-icon {
+    width:48px;
+    height:48px;
+    display:grid;
+    place-items:center;
+    background:#ffffff25;
+    border:1px solid #ffffff55;
+    border-radius:15px;
+    font-size:26px;
+}
+
+.brand h1 {
+    margin:0;
+    font-size:24px;
+    letter-spacing:3px;
+}
+
+.brand p {
+    margin:4px 0 0;
+    font-size:10px;
+    letter-spacing:1.4px;
+}
+
+.header-actions {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    flex-wrap:wrap;
+}
+
+.connection,.fullscreen-btn {
+    border-radius:30px;
+    padding:11px 15px;
+    font-size:11px;
+    font-weight:800;
+}
+
+.connection {
+    background:#ffffff22;
+    border:1px solid #ffffff55;
+}
+
+.fullscreen-btn {
+    background:white;
+    color:#087fc4;
+    border:0;
+    cursor:pointer;
+}
+
+main {
+    max-width:1250px;
+    margin:auto;
+    padding:20px;
+}
+
+.section-heading {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:25px 0 12px;
+    font-size:15px;
+    font-weight:800;
+}
+
+.section-number {
+    background:#d9f1ff;
+    color:var(--blue);
+    padding:7px 10px;
+    border-radius:9px;
+    font-size:12px;
+}
+
+.card {
+    background:rgba(255,255,255,.95);
+    border:1px solid var(--border);
+    border-radius:19px;
+    padding:20px;
+    margin-bottom:17px;
+    box-shadow:var(--shadow);
+}
+
+.card-title {
+    font-size:15px;
+    margin:0 0 18px;
+    font-weight:800;
+}
+
+/* MOTOR CONTROL */
+
+.control-layout {
+    display:grid;
+    grid-template-columns:1fr .8fr 1fr;
+    gap:15px;
+    align-items:center;
+}
+
+.control-panel {
+    background:linear-gradient(145deg,#f4fbff,#e9f7ff);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:18px 10px;
+    text-align:center;
+}
+
+.control-panel h3 {
+    margin:0 0 16px;
+    font-size:12px;
+    letter-spacing:.8px;
+}
+
+.control-pad {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    max-width:240px;
+    margin:auto;
+}
+
+.pad-empty {
+    visibility:hidden;
+}
+
+.control-button {
+    min-height:65px;
+    border-radius:16px;
+    background:linear-gradient(145deg,#fff,#dff3ff);
+    border:1px solid #cce9f8;
+    color:#1689c7;
+    font-size:24px;
+    box-shadow:0 5px 12px #168bd21c;
+    cursor:pointer;
+    touch-action:none;
+    user-select:none;
+}
+
+.control-button span {
+    display:block;
+    font-size:9px;
+    margin-top:3px;
+}
+
+.control-button:active {
+    transform:scale(.94);
+    background:#bce7ff;
+}
+
+.control-button.stop {
+    background:#fff0f1;
+    color:var(--red);
+    border-color:#ffd8dc;
+    font-size:18px;
+}
+
+.pwm-panel {
+    text-align:center;
+    padding:15px 10px;
+}
+
+.pwm-panel h3 {
+    color:var(--muted);
+    font-size:12px;
+}
+
+.pwm-value {
+    color:var(--blue);
+    font-size:42px;
+    font-weight:800;
+    margin:15px 0;
+}
+
+input[type=range] {
+    width:100%;
+    accent-color:var(--blue);
+    cursor:pointer;
+}
+
+.pwm-label {
+    display:flex;
+    justify-content:space-between;
+    color:var(--muted);
+    font-size:10px;
+    margin-top:7px;
+}
+
+.command-info {
+    text-align:center;
+    font-size:12px;
+    color:var(--muted);
+    margin:16px 0 0;
+}
+
+.stop-all {
+    width:100%;
+    margin-top:18px;
+    padding:14px;
+    border-radius:13px;
+    border:1px solid #ffd8dc;
+    background:#fff0f1;
+    color:#d94d5c;
+    font-weight:800;
+    cursor:pointer;
+}
+
+/* SERVO */
+
+.servo-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.servo-card {
+    background:linear-gradient(145deg,#f5fbff,#eaf7ff);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:20px;
+}
+
+.servo-card h3 {
+    margin:0;
+    font-size:14px;
+}
+
+.servo-angle {
+    color:var(--blue);
+    font-size:38px;
+    font-weight:800;
+    margin:17px 0;
+}
+
+.servo-card p {
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* TELEMETRY */
+
+.metrics {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+
+.metric {
+    background:linear-gradient(145deg,#f5fbff,#eaf7ff);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:17px;
+}
+
+.metric-label {
+    color:var(--muted);
+    font-size:11px;
+    font-weight:700;
+}
+
+.metric-value {
+    color:var(--blue);
+    font-size:26px;
+    font-weight:800;
+    margin-top:12px;
+}
+
+.chart-wrap {
+    height:280px;
+}
+
+/* STATUS */
+
+.status-grid {
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:10px;
+}
+
+.status-item {
+    text-align:center;
+    padding:16px 6px;
+    background:#f3faff;
+    border:1px solid var(--border);
+    border-radius:14px;
+}
+
+.status-icon {
+    font-size:22px;
+}
+
+.status-item small {
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin:8px 0;
+}
+
+.online {
+    color:var(--green);
+    font-weight:800;
+    font-size:11px;
+}
+
+.offline {
+    color:var(--red);
+    font-weight:800;
+    font-size:11px;
+}
+
+.last-update {
+    color:var(--muted);
+    font-size:11px;
+}
+
+footer {
+    text-align:center;
+    padding:22px;
+    color:var(--muted);
+    font-size:11px;
+    letter-spacing:1px;
+}
+
+/* FULLSCREEN */
+
+:fullscreen {
+    overflow-y:auto;
+    background:#eaf7ff;
+}
+
+:fullscreen body {
+    min-height:100vh;
+}
+
+/* LANDSCAPE HP */
+
+@media (orientation:landscape) and (max-height:600px) {
+    header {
+        padding:9px 3%;
+    }
+
+    .brand-icon {
+        width:36px;
+        height:36px;
+        font-size:19px;
+    }
+
+    .brand h1 {
+        font-size:18px;
+    }
+
+    .brand p {
+        font-size:8px;
+    }
+
+    main {
+        padding:10px 15px;
+    }
+
+    .section-heading {
+        margin:13px 0 8px;
+        font-size:12px;
+    }
+
+    .card {
+        padding:13px;
+        margin-bottom:10px;
+    }
+
+    .control-button {
+        min-height:48px;
+    }
+
+    .chart-wrap {
+        height:200px;
+    }
+
+    footer {
+        padding:10px;
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px) {
+    .control-layout {
+        grid-template-columns:1fr 1fr;
+    }
+
+    .pwm-panel {
+        grid-column:1/-1;
+        grid-row:1;
+    }
+
+    .status-grid {
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:550px) {
+    main {
+        padding:12px 9px;
+    }
+
+    header {
+        padding:14px;
+    }
+
+    .brand h1 {
+        font-size:20px;
+    }
+
+    .header-actions {
+        width:100%;
+        justify-content:space-between;
+    }
+
+    .control-layout {
+        gap:7px;
+    }
+
+    .control-panel {
+        padding:12px 5px;
+    }
+
+    .control-button {
+        min-height:52px;
+        font-size:20px;
+    }
+
+    .servo-grid {
+        grid-template-columns:1fr;
+    }
+
+    .metrics {
+        gap:6px;
+    }
+
+    .metric {
+        padding:11px 7px;
+    }
+
+    .metric-value {
+        font-size:19px;
+    }
+
+    .status-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .card {
+        padding:13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <div class="brand-icon">🦈</div>
+        <div>
+            <h1>SURVION</h1>
+            <p>TEAM 13 | SMART ROBOT CONTROL</p>
+        </div>
+    </div>
+
+    <div class="header-actions">
+        <button class="fullscreen-btn" id="fullscreenBtn"
+            onclick="toggleFullscreen()">
+            ⛶ FULL SCREEN
+        </button>
+
+        <div class="connection" id="mqttConnection">
+            ● MQTT CONNECTING
+        </div>
+    </div>
+</header>
+
+<main>
+
+<div class="section-heading">
+    <span class="section-number">01</span>
+    ROBOT MOVEMENT CONTROL
+</div>
+
+<section class="card">
+    <h2 class="card-title">Panel Kendali Pergerakan Robot</h2>
+
+    <div class="control-layout">
+
+        <!-- KIRI: BELOK -->
+
+        <div class="control-panel">
+            <h3>STEERING CONTROL</h3>
+
+            <div class="control-pad">
+                <span class="pad-empty"></span>
+                <span class="pad-empty"></span>
+                <span class="pad-empty"></span>
+
+                <button class="control-button"
+                    onpointerdown="startMove('left',event)"
+                    onpointerup="stopMove()"
+                    onpointercancel="stopMove()"
+                    onlostpointercapture="stopMove()">
+                    ◀<span>LEFT</span>
+                </button>
+
+                <button class="control-button stop"
+                    onclick="stopMove()">
+                    ■<span>STOP</span>
+                </button>
+
+                <button class="control-button"
+                    onpointerdown="startMove('right',event)"
+                    onpointerup="stopMove()"
+                    onpointercancel="stopMove()"
+                    onlostpointercapture="stopMove()">
+                    ▶<span>RIGHT</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- PWM -->
+
+        <div class="pwm-panel">
+            <h3>MOTOR SPEED CONTROL</h3>
+
+            <div class="pwm-value" id="pwmValue">150</div>
+
+            <input type="range" id="pwmSlider"
+                min="0" max="255" value="150"
+                oninput="changePWM(this.value)">
+
+            <div class="pwm-label">
+                <span>MIN 0</span>
+                <span>MAX 255</span>
+            </div>
+
+            <p style="font-size:11px;color:#7895a9">
+                Pengaturan kecepatan motor
+            </p>
+        </div>
+
+        <!-- KANAN: MAJU MUNDUR -->
+
+        <div class="control-panel">
+            <h3>DRIVE CONTROL</h3>
+
+            <div class="control-pad">
+                <span class="pad-empty"></span>
+
+                <button class="control-button"
+                    onpointerdown="startMove('forward',event)"
+                    onpointerup="stopMove()"
+                    onpointercancel="stopMove()"
+                    onlostpointercapture="stopMove()">
+                    ▲<span>FORWARD</span>
+                </button>
+
+                <span class="pad-empty"></span>
+                <span class="pad-empty"></span>
+
+                <button class="control-button stop"
+                    onclick="stopMove()">
+                    ■<span>STOP</span>
+                </button>
+
+                <span class="pad-empty"></span>
+                <span class="pad-empty"></span>
+
+                <button class="control-button"
+                    onpointerdown="startMove('reverse',event)"
+                    onpointerup="stopMove()"
+                    onpointercancel="stopMove()"
+                    onlostpointercapture="stopMove()">
+                    ▼<span>REVERSE</span>
+                </button>
+
+                <span class="pad-empty"></span>
+            </div>
+        </div>
+
+    </div>
+
+    <button class="stop-all" onclick="stopMove()">
+        ■ EMERGENCY STOP
+    </button>
+
+    <p class="command-info" id="commandInfo">
+        Menunggu perintah kontrol...
+    </p>
+</section>
+
+
+<!-- SERVO -->
+
+<div class="section-heading">
+    <span class="section-number">02</span>
+    ARM & CAPIT CONTROL
+</div>
+
+<section class="card">
+    <div class="servo-grid">
+
+        <div class="servo-card">
+            <h3>ARM CONTROL</h3>
+
+            <div class="servo-angle">
+                <span id="armValue">90</span>°
+            </div>
+
+            <input type="range" id="armSlider"
+                min="0" max="180" value="90"
+                oninput="changeArm(this.value)">
+
+            <p>Pengaturan sudut lengan robot (0°–180°)</p>
+        </div>
+
+        <div class="servo-card">
+            <h3>CAPIT / GRIPPER CONTROL</h3>
+
+            <div class="servo-angle">
+                <span id="gripperValue">90</span>°
+            </div>
+
+            <input type="range" id="gripperSlider"
+                min="0" max="180" value="90"
+                oninput="changeGripper(this.value)">
+
+            <p>Pengaturan sudut buka dan tutup capit (0°–180°)</p>
+        </div>
+
+    </div>
+
+    <p class="last-update" id="servoInfo">
+        ARM 90° | CAPIT 90°
+    </p>
+</section>
+
+
+<!-- TEMPERATURE -->
+
+<div class="section-heading">
+    <span class="section-number">03</span>
+    TEMPERATURE DATA LOGGER
+</div>
+
+<section class="card">
+    <div class="metrics">
+
+        <div class="metric">
+            <div class="metric-label">🌡️ SUHU OBJEK</div>
+            <div class="metric-value">
+                <span id="objectTemp">--</span> °C
+            </div>
+        </div>
+
+        <div class="metric">
+            <div class="metric-label">🌤️ SUHU AMBIEN</div>
+            <div class="metric-value">
+                <span id="ambientTemp">--</span> °C
+            </div>
+        </div>
+
+        <div class="metric">
+            <div class="metric-label">🕒 WAKTU RTC</div>
+            <div class="metric-value" style="font-size:20px"
+                id="rtcTime">--:--:--</div>
+            <small id="rtcDate">Menunggu RTC</small>
+        </div>
+
+    </div>
+</section>
+
+<section class="card">
+    <h3 class="card-title">Grafik Monitoring Suhu terhadap Waktu</h3>
+
+    <div class="chart-wrap">
+        <canvas id="temperatureChart"></canvas>
+    </div>
+
+    <p id="sampleInfo" class="last-update">
+        Belum ada data diterima.
+    </p>
+</section>
+
+
+<!-- SYSTEM MONITORING -->
+
+<div class="section-heading">
+    <span class="section-number">04</span>
+    SYSTEM MONITORING
+</div>
+
+<section class="card">
+    <div class="status-grid">
+
+        <div class="status-item">
+            <div class="status-icon">☁️</div>
+            <small>MQTT SERVER</small>
+            <span id="stServer" class="offline">OFFLINE</span>
+        </div>
+
+        <div class="status-item">
+            <div class="status-icon">📶</div>
+            <small>WIFI ESP32</small>
+            <span id="stWifi" class="offline">--</span>
+        </div>
+
+        <div class="status-item">
+            <div class="status-icon">🕒</div>
+            <small>RTC DS3231</small>
+            <span id="stRTC" class="offline">--</span>
+        </div>
+
+        <div class="status-item">
+            <div class="status-icon">🌡️</div>
+            <small>MLX90614</small>
+            <span id="stMLX" class="offline">--</span>
+        </div>
+
+        <div class="status-item">
+            <div class="status-icon">💾</div>
+            <small>MICROSD</small>
+            <span id="stSD" class="offline">--</span>
+        </div>
+
+    </div>
+
+    <p class="last-update">
+        Pembaruan terakhir:
+        <span id="lastUpdate">--</span>
+    </p>
+</section>
+
+</main>
+
+<footer>
+    SURVION TEAM 13 | IOT ROBOT CONTROL SYSTEM
+</footer>
+
+
+<script>
+
+// =======================================
+// MQTT CONFIGURATION
+// =======================================
+
+const MQTT_HOST = "wss://broker.emqx.io:8084/mqtt";
+
+const BASE_TOPIC = "survion/team13/robot01";
+
+const TOPIC_COMMAND = BASE_TOPIC + "/command";
+const TOPIC_TELEMETRY = BASE_TOPIC + "/telemetry";
+const TOPIC_STATUS = BASE_TOPIC + "/status";
+const TOPIC_DASHBOARD = BASE_TOPIC + "/dashboard";
+
+let mqttClient = null;
+
+let pwm = 150;
+let armAngle = 90;
+let gripperAngle = 90;
+
+let activeMove = "stop";
+let servoTimer = null;
+let lastStatusAt = 0;
+
+
+// =======================================
+// FULLSCREEN + LANDSCAPE
+// =======================================
+
+async function toggleFullscreen() {
+
+    try {
+
+        if (!document.fullscreenElement) {
+
+            await document.documentElement.requestFullscreen();
+
+            if (screen.orientation &&
+                screen.orientation.lock) {
+
+                try {
+                    await screen.orientation.lock("landscape");
+                } catch (e) {
+                    console.log("Landscape lock tidak didukung",e);
+                }
+
+            }
+
+        } else {
+
+            await document.exitFullscreen();
+
+            if (screen.orientation &&
+                screen.orientation.unlock) {
+                screen.orientation.unlock();
+            }
+
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            "Fullscreen tidak didukung browser ini. " +
+            "Coba gunakan Chrome atau Edge."
+        );
+
+    }
+
+}
+
+document.addEventListener("fullscreenchange",function() {
+
+    const button = document.getElementById("fullscreenBtn");
+
+    button.textContent = document.fullscreenElement
+        ? "✕ EXIT FULL SCREEN"
+        : "⛶ FULL SCREEN";
+
+});
+
+
+// =======================================
+// MQTT CONNECTION
+// =======================================
+
+function connectMQTT() {
+
+    const clientId = "SURVION_WEB_" +
+        Math.random().toString(16).substring(2,10);
+
+    mqttClient = mqtt.connect(MQTT_HOST, {
+        clientId,
+        clean:true,
+        connectTimeout:10000,
+        reconnectPeriod:3000,
+        keepalive:30
+    });
+
+    mqttClient.on("connect",function() {
+
+        setConnection(true);
+
+        mqttClient.subscribe(TOPIC_TELEMETRY);
+        mqttClient.subscribe(TOPIC_STATUS);
+
+        sendHeartbeat();
+
+    });
+
+    mqttClient.on("reconnect",()=>setConnection(false));
+    mqttClient.on("offline",()=>setConnection(false));
+    mqttClient.on("close",()=>setConnection(false));
+    mqttClient.on("error",()=>setConnection(false));
+
+    mqttClient.on("message",function(topic,message) {
+
+        let data;
+
+        try {
+            data = JSON.parse(message.toString());
+        } catch(e) {
+            console.error("JSON tidak valid",e);
+            return;
+        }
+
+        if(topic === TOPIC_TELEMETRY) {
+            updateTelemetry(data);
+        }
+
+        if(topic === TOPIC_STATUS) {
+            updateStatus(data);
+        }
+
+    });
+
+}
+
+
+// =======================================
+// CONNECTION STATUS
+// =======================================
+
+function setConnection(connected) {
+
+    document.getElementById("mqttConnection").textContent =
+        connected ? "● MQTT ONLINE" : "● MQTT OFFLINE";
+
+    setDeviceStatus("stServer",connected);
+
+}
+
+
+// =======================================
+// MQTT PUBLISH
+// =======================================
+
+function publishCommand(payload) {
+
+    if(!mqttClient || !mqttClient.connected) {
+
+        document.getElementById("commandInfo").textContent =
+            "MQTT belum terhubung.";
+
+        return false;
+
+    }
+
+    mqttClient.publish(
+        TOPIC_COMMAND,
+        JSON.stringify(payload),
+        {qos:0,retain:false}
+    );
+
+    return true;
+
+}
+
+
+// =======================================
+// MOTOR CONTROL
+// =======================================
+
+function startMove(direction,event) {
+
+    if(activeMove === direction) return;
+
+    activeMove = direction;
+
+    publishCommand({
+        move:direction,
+        pwm:pwm
+    });
+
+    document.getElementById("commandInfo").textContent =
+        "Perintah: " + direction.toUpperCase() +
+        " | PWM: " + pwm;
+
+}
+
+function stopMove() {
+
+    if(activeMove === "stop") return;
+
+    activeMove = "stop";
+
+    publishCommand({
+        move:"stop",
+        pwm:0
+    });
+
+    document.getElementById("commandInfo").textContent =
+        "Motor dihentikan.";
+
+}
+
+function changePWM(value) {
+
+    pwm = Number(value);
+
+    document.getElementById("pwmValue").textContent = pwm;
+
+    if(activeMove !== "stop") {
+        publishCommand({
+            move:activeMove,
+            pwm:pwm
+        });
+    }
+
+}
+
+
+// =======================================
+// SERVO CONTROL
+// =======================================
+
+function sendServoCommand() {
+
+    clearTimeout(servoTimer);
+
+    servoTimer = setTimeout(function() {
+
+        if(publishCommand({
+            arm:armAngle,
+            gripper:gripperAngle
+        })) {
+
+            document.getElementById("servoInfo").textContent =
+                "ARM: " + armAngle +
+                "° | CAPIT: " + gripperAngle + "°";
+
+        }
+
+    },120);
+
+}
+
+function changeArm(value) {
+
+    armAngle = Number(value);
+
+    document.getElementById("armValue").textContent = armAngle;
+
+    sendServoCommand();
+
+}
+
+function changeGripper(value) {
+
+    gripperAngle = Number(value);
+
+    document.getElementById("gripperValue").textContent =
+        gripperAngle;
+
+    sendServoCommand();
+
+}
+
+
+// =======================================
+// TEMPERATURE CHART
+// =======================================
+
+const chart = new Chart(
+    document.getElementById("temperatureChart"),
+    {
+        type:"line",
+
+        data:{
+            labels:[],
+            datasets:[
+                {
+                    label:"Suhu Objek",
+                    data:[],
+                    borderColor:"#168bd2",
+                    backgroundColor:"#168bd222",
+                    borderWidth:2,
+                    tension:.35
+                },
+                {
+                    label:"Suhu Ambien",
+                    data:[],
+                    borderColor:"#f0a34a",
+                    backgroundColor:"#f0a34a22",
+                    borderWidth:2,
+                    tension:.35
+                }
+            ]
+        },
+
+        options:{
+            responsive:true,
+            maintainAspectRatio:false,
+            animation:false,
+
+            plugins:{
+                legend:{position:"top"}
+            },
+
+            scales:{
+                y:{
+                    title:{
+                        display:true,
+                        text:"Suhu (°C)"
+                    }
+                },
+                x:{
+                    title:{
+                        display:true,
+                        text:"Waktu RTC"
+                    }
+                }
+            }
+        }
+    }
+);
+
+
+// =======================================
+// TELEMETRY UPDATE
+// =======================================
+
+function updateTelemetry(data) {
+
+    const objectTemp = Number(data.object_temp);
+    const ambientTemp = Number(data.ambient_temp);
+
+    if(Number.isFinite(objectTemp)) {
+        document.getElementById("objectTemp").textContent =
+            objectTemp.toFixed(2);
+    }
+
+    if(Number.isFinite(ambientTemp)) {
+        document.getElementById("ambientTemp").textContent =
+            ambientTemp.toFixed(2);
+    }
+
+    const timestamp = String(data.timestamp || "");
+
+    const match = timestamp.match(
+        /^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2}:\d{2})$/
+    );
+
+    let time = "--:--:--";
+
+    if(match) {
+
+        time = match[4];
+
+        document.getElementById("rtcTime").textContent = time;
+
+        document.getElementById("rtcDate").textContent =
+            match[3] + "/" + match[2] + "/" + match[1];
+
+    }
+
+    if(Number.isFinite(objectTemp) &&
+       Number.isFinite(ambientTemp)) {
+
+        chart.data.labels.push(time);
+        chart.data.datasets[0].data.push(objectTemp);
+        chart.data.datasets[1].data.push(ambientTemp);
+
+        if(chart.data.labels.length > 60) {
+
+            chart.data.labels.shift();
+
+            chart.data.datasets.forEach(dataset=>{
+                dataset.data.shift();
+            });
+
+        }
+
+        chart.update("none");
+
+        document.getElementById("sampleInfo").textContent =
+            chart.data.labels.length + " sampel diterima.";
+
+    }
+
+    document.getElementById("lastUpdate").textContent =
+        new Date().toLocaleTimeString("id-ID");
+
+}
+
+
+// =======================================
+// DEVICE STATUS
+// =======================================
+
+function setDeviceStatus(id,value) {
+
+    const element = document.getElementById(id);
+
+    const online =
+        value === true ||
+        value === "online" ||
+        value === 1;
+
+    element.textContent = online ? "ONLINE" : "OFFLINE";
+    element.className = online ? "online" : "offline";
+
+}
+
+function updateStatus(data) {
+
+    setDeviceStatus("stWifi",data.wifi);
+    setDeviceStatus("stRTC",data.rtc);
+    setDeviceStatus("stMLX",data.mlx90614);
+    setDeviceStatus("stSD",data.microsd);
+
+    lastStatusAt = Date.now();
+
+}
+
+
+// =======================================
+// DASHBOARD HEARTBEAT
+// =======================================
+
+function sendHeartbeat() {
+
+    if(mqttClient && mqttClient.connected) {
+
+        mqttClient.publish(
+            TOPIC_DASHBOARD,
+            JSON.stringify({online:true}),
+            {qos:0,retain:false}
+        );
+
+    }
+
+}
+
+setInterval(sendHeartbeat,3000);
+
+
+// =======================================
+// STATUS TIMEOUT
+// =======================================
+
+setInterval(function() {
+
+    if(lastStatusAt && Date.now()-lastStatusAt > 10000) {
+
+        setDeviceStatus("stWifi",false);
+        setDeviceStatus("stRTC",false);
+        setDeviceStatus("stMLX",false);
+        setDeviceStatus("stSD",false);
+
+    }
+
+},3000);
+
+
+// =======================================
+// SAFETY STOP
+// =======================================
+
+window.addEventListener("blur",stopMove);
+
+document.addEventListener("visibilitychange",function() {
+    if(document.hidden) stopMove();
+});
+
+window.addEventListener("beforeunload",function() {
+
+    if(mqttClient && mqttClient.connected) {
+
+        mqttClient.publish(
+            TOPIC_COMMAND,
+            JSON.stringify({move:"stop",pwm:0}),
+            {qos:0,retain:false}
+        );
+
+    }
+
+});
+
+
+// =======================================
+// START
+// =======================================
+
+connectMQTT();
+
+</script>
+
+</body>
+</html>
