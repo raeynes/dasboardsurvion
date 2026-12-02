@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "survion-team13-v1";
+const CACHE_NAME = "survion-team1-v1";
 
 const FILES = [
     "./",
