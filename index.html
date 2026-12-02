@@ -1248,7 +1248,7 @@ footer {
 
 const MQTT_HOST = "wss://broker.emqx.io:8084/mqtt";
 
-const BASE_TOPIC = "survion/team1/robot01";
+const BASE_TOPIC = "survion/team01/robot01";
 
 const TOPIC_COMMAND = BASE_TOPIC + "/command";
 const TOPIC_TELEMETRY = BASE_TOPIC + "/telemetry";
@@ -1542,6 +1542,7 @@ function changeGripper(value) {
    SUHU OBJEK TERHADAP WAKTU RTC
 ========================================= */
 
+
 const chartCanvas = document.getElementById("temperatureChart");
 
 const chart = new Chart(chartCanvas, {
@@ -1549,7 +1550,6 @@ const chart = new Chart(chartCanvas, {
 
     data: {
         labels: [],
-
         datasets: [{
             label: "Suhu Objek",
             data: [],
@@ -1558,7 +1558,7 @@ const chart = new Chart(chartCanvas, {
             borderWidth: 2.5,
             pointRadius: 2,
             pointHoverRadius: 5,
-            tension: .35,
+            tension: 0.35,
             fill: true
         }]
     },
@@ -1588,11 +1588,13 @@ const chart = new Chart(chartCanvas, {
 
         scales: {
             y: {
+                min: 0,
+                max: 100,
+                beginAtZero: true,
                 title: {
                     display: true,
                     text: "Suhu Objek (°C)"
                 },
-
                 ticks: {
                     font: {
                         size: 9
@@ -1605,7 +1607,6 @@ const chart = new Chart(chartCanvas, {
                     display: true,
                     text: "Waktu RTC"
                 },
-
                 ticks: {
                     font: {
                         size: 9
@@ -1618,7 +1619,6 @@ const chart = new Chart(chartCanvas, {
 });
 
 window.temperatureChart = chart;
-
 
 /* =========================================
    TELEMETRY UPDATE
