@@ -184,7 +184,7 @@ main {
 
 .monitoring-layout {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 10px;
 }
 
@@ -216,7 +216,7 @@ main {
 
 .metric-value {
     color: var(--blue);
-    font-size: 23px;
+    font-size: 22px;
     font-weight: 800;
     margin-top: 9px;
     white-space: nowrap;
@@ -265,7 +265,7 @@ main {
 
 .control-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(270px, 1.05fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(290px, 1.15fr) minmax(0, 1fr);
     gap: 14px;
     align-items: stretch;
 }
@@ -391,8 +391,52 @@ main {
     margin: 5px 0;
 }
 
+/* SLIDER WITH - AND + BUTTONS */
+
+.slider-control-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0;
+}
+
+.step-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    border: 1.5px solid #9ccbff;
+    background: linear-gradient(145deg, #ffffff, #d7ebff);
+    color: var(--blue-dark);
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    box-shadow: 0 2px 6px rgba(8, 127, 229, 0.15);
+    transition: transform .1s, background .1s;
+}
+
+.step-btn:active {
+    transform: scale(0.9);
+    background: #b8e0ff;
+}
+
+.servo-card .step-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+    border-radius: 8px;
+}
+
 input[type="range"] {
+    flex: 1;
     width: 100%;
+    min-width: 0;
     accent-color: var(--blue);
     cursor: pointer;
     touch-action: pan-y;
@@ -404,6 +448,7 @@ input[type="range"] {
     color: var(--muted);
     font-size: 9px;
     margin-top: 5px;
+    padding: 0 40px;
 }
 
 /* SERVO */
@@ -419,7 +464,7 @@ input[type="range"] {
     background: linear-gradient(145deg, #fff, #e0efff);
     border: 1px solid var(--border);
     border-radius: 17px;
-    padding: 12px 11px;
+    padding: 12px 10px;
 }
 
 .servo-card h3 {
@@ -433,7 +478,7 @@ input[type="range"] {
     color: var(--blue);
     font-size: 29px;
     font-weight: 900;
-    margin: 8px 0;
+    margin: 6px 0;
 }
 
 .servo-card p {
@@ -550,11 +595,11 @@ footer {
 
 @media (min-width: 601px) and (max-width: 1100px) {
     .monitoring-layout {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .control-layout {
-        grid-template-columns: minmax(0, 1fr) minmax(250px, 1.05fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) minmax(260px, 1.1fr) minmax(0, 1fr);
         gap: 9px;
     }
 
@@ -737,8 +782,8 @@ footer {
     }
 
     .monitoring-layout {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 5px;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 4px;
     }
 
     .metric,
@@ -753,7 +798,7 @@ footer {
     }
 
     .metric-value {
-        font-size: 15px;
+        font-size: 14px;
         margin-top: 4px;
     }
 
@@ -770,7 +815,7 @@ footer {
     .online,
     .offline,
     .error {
-        font-size: 8px;
+        font-size: 7px;
     }
 
     .section-heading {
@@ -793,7 +838,7 @@ footer {
     .control-layout {
         height: auto;
         min-height: 0;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
         gap: 7px;
         align-items: stretch;
     }
@@ -858,9 +903,22 @@ footer {
         margin: 1px 0;
     }
 
+    .step-btn {
+        width: 24px;
+        height: 24px;
+        font-size: 14px;
+    }
+
+    .servo-card .step-btn {
+        width: 22px;
+        height: 22px;
+        font-size: 13px;
+    }
+
     .pwm-label {
         font-size: 7px;
         margin-top: 1px;
+        padding: 0 30px;
     }
 
     .servo-grid {
@@ -1010,7 +1068,7 @@ footer {
                     <div class="metric-value">
                         <span id="objectTemp">--</span> °C
                     </div>
-                    <small class="metric-sub">Celsius</small>
+                    <small class="metric-sub" id="objectTempSub">Target ≥ 45°C</small>
                 </div>
             </div>
 
@@ -1029,6 +1087,14 @@ footer {
                     <div class="metric-label">🕒 WAKTU RTC</div>
                     <div class="metric-value" id="rtcTime">--:--:--</div>
                     <small class="metric-sub" id="rtcDate">Menunggu RTC</small>
+                </div>
+            </div>
+
+            <div class="monitor-block">
+                <div class="status-item">
+                    <div class="status-icon">🔥</div>
+                    <small>FIREBASE (≥45°C)</small>
+                    <span id="stFirebase" class="offline">BELUM TERKIRIM</span>
                 </div>
             </div>
 
@@ -1112,13 +1178,17 @@ footer {
 
                     <div class="pwm-value" id="pwmValue">150</div>
 
-                    <input
-                        type="range"
-                        id="pwmSlider"
-                        min="0"
-                        max="255"
-                        value="150"
-                        oninput="changePWM(this.value)">
+                    <div class="slider-control-row">
+                        <button type="button" class="step-btn" onclick="stepPWM(-5)" title="Kurangi PWM">−</button>
+                        <input
+                            type="range"
+                            id="pwmSlider"
+                            min="0"
+                            max="255"
+                            value="150"
+                            oninput="changePWM(this.value)">
+                        <button type="button" class="step-btn" onclick="stepPWM(5)" title="Tambah PWM">+</button>
+                    </div>
 
                     <div class="pwm-label">
                         <span>MIN 0</span>
@@ -1135,13 +1205,17 @@ footer {
                             <span id="armValue">90</span>°
                         </div>
 
-                        <input
-                            type="range"
-                            id="armSlider"
-                            min="0"
-                            max="180"
-                            value="90"
-                            oninput="changeArm(this.value)">
+                        <div class="slider-control-row">
+                            <button type="button" class="step-btn" onclick="stepArm(-5)" title="Kurangi Sudut Arm">−</button>
+                            <input
+                                type="range"
+                                id="armSlider"
+                                min="0"
+                                max="180"
+                                value="90"
+                                oninput="changeArm(this.value)">
+                            <button type="button" class="step-btn" onclick="stepArm(5)" title="Tambah Sudut Arm">+</button>
+                        </div>
 
                         <p>Sudut lengan robot (0°–180°)</p>
                     </div>
@@ -1153,13 +1227,17 @@ footer {
                             <span id="gripperValue">90</span>°
                         </div>
 
-                        <input
-                            type="range"
-                            id="gripperSlider"
-                            min="0"
-                            max="180"
-                            value="90"
-                            oninput="changeGripper(this.value)">
+                        <div class="slider-control-row">
+                            <button type="button" class="step-btn" onclick="stepGripper(-5)" title="Kurangi Sudut Capit">−</button>
+                            <input
+                                type="range"
+                                id="gripperSlider"
+                                min="0"
+                                max="180"
+                                value="90"
+                                oninput="changeGripper(this.value)">
+                            <button type="button" class="step-btn" onclick="stepGripper(5)" title="Tambah Sudut Capit">+</button>
+                        </div>
 
                         <p>Sudut buka dan tutup capit (0°–180°)</p>
                     </div>
@@ -1487,9 +1565,10 @@ function emergencyStop() {
 }
 
 function changePWM(value) {
-    pwm = Number(value);
+    pwm = Math.max(0, Math.min(255, Number(value)));
 
     document.getElementById("pwmValue").textContent = pwm;
+    document.getElementById("pwmSlider").value = pwm;
 
     if (activeMove !== "stop") {
         publishCommand({
@@ -1497,6 +1576,10 @@ function changePWM(value) {
             pwm: pwm
         });
     }
+}
+
+function stepPWM(delta) {
+    changePWM(pwm + delta);
 }
 
 
@@ -1520,20 +1603,47 @@ function sendServoCommand() {
 }
 
 function changeArm(value) {
-    armAngle = Number(value);
+    armAngle = Math.max(0, Math.min(180, Number(value)));
 
     document.getElementById("armValue").textContent = armAngle;
+    document.getElementById("armSlider").value = armAngle;
 
     sendServoCommand();
 }
 
-function changeGripper(value) {
-    gripperAngle = Number(value);
+function stepArm(delta) {
+    changeArm(armAngle + delta);
+}
 
-    document.getElementById("gripperValue").textContent =
-        gripperAngle;
+function changeGripper(value) {
+    gripperAngle = Math.max(0, Math.min(180, Number(value)));
+
+    document.getElementById("gripperValue").textContent = gripperAngle;
+    document.getElementById("gripperSlider").value = gripperAngle;
 
     sendServoCommand();
+}
+
+function stepGripper(delta) {
+    changeGripper(gripperAngle + delta);
+}
+
+
+/* =========================================
+   FIREBASE STATUS HELPER
+========================================= */
+
+function setFirebaseStatus(isSent) {
+    const el = document.getElementById("stFirebase");
+    if (!el) return;
+
+    if (isSent) {
+        el.textContent = "TERKIRIM";
+        el.className = "online";
+    } else {
+        el.textContent = "BELUM TERKIRIM";
+        el.className = "offline";
+    }
 }
 
 
@@ -1541,7 +1651,6 @@ function changeGripper(value) {
    TEMPERATURE CHART
    SUHU OBJEK TERHADAP WAKTU RTC
 ========================================= */
-
 
 const chartCanvas = document.getElementById("temperatureChart");
 
@@ -1620,6 +1729,7 @@ const chart = new Chart(chartCanvas, {
 
 window.temperatureChart = chart;
 
+
 /* =========================================
    TELEMETRY UPDATE
 ========================================= */
@@ -1628,12 +1738,26 @@ function updateTelemetry(data) {
     const objectTemp = Number(data.object_temp);
     const ambientTemp = Number(data.ambient_temp);
 
-    const validObject = Number.isFinite(objectTemp);
-    const validAmbient = Number.isFinite(ambientTemp);
+    // -999 dari ESP32 berarti suhu belum mencapai >= 45 C
+    const validObject = Number.isFinite(objectTemp) && objectTemp > -900;
+    const validAmbient = Number.isFinite(ambientTemp) && ambientTemp > -900;
+
+    // Cek status Firebase dari telemetry ESP32
+    const isFirebaseSent =
+        data.temp_reached === true ||
+        data.firebase_status === "SENT" ||
+        (validObject && objectTemp >= 45.0);
+
+    setFirebaseStatus(isFirebaseSent);
 
     if (validObject) {
         document.getElementById("objectTemp").textContent =
             objectTemp.toFixed(2);
+        document.getElementById("objectTempSub").textContent =
+            isFirebaseSent ? "Target ≥ 45°C Tercapai" : "Celsius";
+    } else {
+        document.getElementById("objectTemp").textContent = "< 45";
+        document.getElementById("objectTempSub").textContent = "Menunggu ≥ 45°C";
     }
 
     if (validAmbient) {
@@ -1658,7 +1782,7 @@ function updateTelemetry(data) {
             match[3] + "/" + match[2] + "/" + match[1];
     }
 
-    if (validObject || validAmbient) {
+    if (Number.isFinite(objectTemp) || validAmbient) {
         lastTelemetryAt = Date.now();
     }
 
@@ -1693,7 +1817,7 @@ function updateTelemetry(data) {
 
         document.getElementById("sampleInfo").textContent =
             chart.data.labels.length +
-            " sampel suhu objek diterima.";
+            " sampel suhu objek diterima (≥ 45°C).";
     }
 }
 
@@ -1735,6 +1859,10 @@ function updateStatus(data) {
     setDeviceStatus("stWifi", data.wifi);
     setDeviceStatus("stSD", data.microsd);
 
+    if (typeof data.firebase_sent !== "undefined") {
+        setFirebaseStatus(data.firebase_sent === true);
+    }
+
     lastStatusAt = Date.now();
 }
 
@@ -1769,13 +1897,16 @@ setInterval(function() {
     if (lastStatusAt && Date.now() - lastStatusAt > 10000) {
         setDeviceStatus("stWifi", false);
         setDeviceStatus("stSD", false);
+        setFirebaseStatus(false);
     }
 
     if (lastTelemetryAt && Date.now() - lastTelemetryAt > 10000) {
         document.getElementById("objectTemp").textContent = "--";
+        document.getElementById("objectTempSub").textContent = "Target ≥ 45°C";
         document.getElementById("ambientTemp").textContent = "--";
         document.getElementById("rtcTime").textContent = "--:--:--";
         document.getElementById("rtcDate").textContent = "Data terputus";
+        setFirebaseStatus(false);
     }
 }, 3000);
 
