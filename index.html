@@ -8,10 +8,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="SURVION">
+
 <title>SURVION TEAM 1</title>
 
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
+
 <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -26,11 +28,12 @@
     --border:#b9d9ff;
     --green:#13ad78;
     --red:#e73549;
-    --orange:#e69a35;
     --shadow:0 8px 24px rgba(30,125,180,.12);
 }
 
-* { box-sizing:border-box; }
+* {
+    box-sizing:border-box;
+}
 
 body {
     margin:0;
@@ -99,9 +102,13 @@ header {
     border:1px solid #ffffff55;
 }
 
-.connection.online { color:#fff; }
-.connection.offline { color:#ffe1e3; }
-.connection.error { color:#fff0c9; }
+.connection.online {
+    color:#fff;
+}
+
+.connection.offline {
+    color:#ffe1e3;
+}
 
 .header-actions {
     display:flex;
@@ -137,112 +144,112 @@ main {
     box-shadow:var(--shadow);
 }
 
+.section-heading {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin:17px 3px 10px;
+    color:var(--dark);
+    font-size:13px;
+    font-weight:900;
+    letter-spacing:.8px;
+}
+
+.section-number {
+    display:grid;
+    place-items:center;
+    width:25px;
+    height:25px;
+    border-radius:8px;
+    color:white;
+    background:var(--blue);
+    font-size:11px;
+}
+
 /* TOP MONITORING */
 
 .monitoring-card {
-    padding: 14px;
-    margin-bottom: 13px;
+    padding:14px;
+    margin-bottom:13px;
 }
 
 .monitoring-layout {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 10px;
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:10px;
 }
 
 .monitor-block {
-    display: contents;
-}
-
-.monitor-heading,
-.monitor-footer {
-    display: none;
-}
-
-.metrics {
-    display: contents;
+    display:contents;
 }
 
 .metric,
 .status-item {
-    min-width: 0;
-    min-height: 105px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background: linear-gradient(145deg, #f5fbff, #eaf7ff);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px 7px;
+    min-width:0;
+    min-height:105px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(145deg,#f5fbff,#eaf7ff);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:12px 7px;
 }
 
 .metric-label {
-    color: var(--muted);
-    font-size: 10px;
-    font-weight: 800;
-    white-space: nowrap;
+    color:var(--muted);
+    font-size:10px;
+    font-weight:800;
+    white-space:nowrap;
 }
 
 .metric-value {
-    color: var(--blue);
-    font-size: 23px;
-    font-weight: 800;
-    margin-top: 9px;
-    white-space: nowrap;
+    color:var(--blue);
+    font-size:23px;
+    font-weight:800;
+    margin-top:9px;
+    white-space:nowrap;
 }
 
 .metric-sub {
-    display: block;
-    margin-top: 5px;
-    font-size: 9px;
-    color: var(--muted);
+    display:block;
+    margin-top:5px;
+    font-size:9px;
+    color:var(--muted);
 }
 
 .status-icon {
-    font-size: 21px;
-    line-height: 1.2;
+    font-size:21px;
+    line-height:1.2;
 }
 
 .status-item small {
-    display: block;
-    color: var(--muted);
-    font-size: 9px;
-    font-weight: 800;
-    margin: 7px 0;
+    display:block;
+    color:var(--muted);
+    font-size:9px;
+    font-weight:800;
+    margin:7px 0;
 }
 
 .online,
 .offline,
 .error {
-    font-size: 10px;
-    font-weight: 800;
+    font-size:10px;
+    font-weight:800;
 }
 
-/* RESPONSIVE MONITORING */
-
-@media (max-width: 900px) {
-    .monitoring-layout {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+.online {
+    color:var(--green);
 }
 
-@media (max-width: 600px) {
-    .monitoring-layout {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 7px;
-    }
+.offline {
+    color:var(--red);
+}
 
-    .metric,
-    .status-item {
-        min-height: 95px;
-        padding: 9px 5px;
-    }
-
-    .metric-value {
-        font-size: 20px;
-    }
+.error {
+    color:#e69a35;
 }
 
 /* ROBOT CONTROL */
@@ -282,14 +289,14 @@ main {
     margin:auto;
 }
 
-/* STEERING: FORWARD / REVERSE */
+/* STEERING */
 
 .steering-panel .control-pad {
     grid-template-columns:1fr;
     max-width:300px;
 }
 
-/* DRIVE: LEFT / RIGHT */
+/* DRIVE */
 
 .drive-panel .control-pad {
     grid-template-columns:1fr 1fr;
@@ -474,6 +481,14 @@ input[type=range] {
     white-space:nowrap;
 }
 
+.live-dot {
+    width:7px;
+    height:7px;
+    background:var(--green);
+    border-radius:50%;
+    box-shadow:0 0 7px #13ad78;
+}
+
 .chart-wrap {
     height:230px;
     position:relative;
@@ -493,6 +508,354 @@ footer {
     letter-spacing:1px;
 }
 
+/* TABLET */
+
+@media (max-width:900px) {
+    .monitoring-layout {
+        grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+
+    .control-layout {
+        grid-template-columns:1fr;
+    }
+
+    .control-panel {
+        min-height:220px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width:600px) {
+    header {
+        padding:10px 12px;
+    }
+
+    .brand {
+        gap:8px;
+    }
+
+    .brand-icon {
+        width:38px;
+        height:38px;
+        font-size:21px;
+    }
+
+    .brand h1 {
+        font-size:18px;
+    }
+
+    .brand p {
+        font-size:8px;
+    }
+
+    .connection {
+        font-size:8px;
+        padding:4px 7px;
+    }
+
+    .fullscreen-btn {
+        padding:8px 9px;
+        font-size:9px;
+    }
+
+    main {
+        padding:10px;
+    }
+
+    .monitoring-layout {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:7px;
+    }
+
+    .metric,
+    .status-item {
+        min-height:95px;
+        padding:9px 5px;
+    }
+
+    .metric-value {
+        font-size:20px;
+    }
+
+    .control-layout {
+        grid-template-columns:1fr;
+        gap:10px;
+    }
+
+    .control-panel {
+        padding:15px 12px;
+        min-height:190px;
+    }
+
+    .control-panel h3 {
+        margin-bottom:12px;
+    }
+
+    .control-button {
+        min-height:85px;
+        font-size:30px;
+    }
+
+    .control-button span {
+        font-size:10px;
+    }
+
+    .center-control {
+        order:0;
+    }
+
+    .steering-panel {
+        order:1;
+    }
+
+    .drive-panel {
+        order:2;
+    }
+
+    .chart-wrap {
+        height:200px;
+    }
+}
+
+/* HP LANDSCAPE */
+
+@media screen and (max-width:900px) and (orientation:landscape) {
+
+    html,body {
+        width:100%;
+        min-height:100%;
+        margin:0;
+    }
+
+    body {
+        overflow-x:hidden;
+    }
+
+    header {
+        height:48px;
+        min-height:48px;
+        padding:4px 14px;
+    }
+
+    .brand {
+        gap:7px;
+    }
+
+    .brand-icon {
+        width:34px;
+        height:34px;
+        font-size:19px;
+        border-radius:9px;
+    }
+
+    .brand h1 {
+        font-size:16px;
+        letter-spacing:2px;
+    }
+
+    .brand p {
+        font-size:7px;
+        margin:1px 0 3px;
+    }
+
+    .connection {
+        padding:3px 7px;
+        font-size:8px;
+    }
+
+    .fullscreen-btn {
+        padding:7px 10px;
+        font-size:9px;
+    }
+
+    main {
+        width:100%;
+        max-width:none;
+        height:calc(100dvh - 48px);
+        padding:6px 9px;
+        display:flex;
+        flex-direction:column;
+        gap:5px;
+        overflow:hidden;
+    }
+
+    .monitoring-card {
+        flex:0 0 auto;
+        padding:6px;
+        margin:0;
+    }
+
+    .monitoring-layout {
+        grid-template-columns:repeat(6,minmax(0,1fr));
+        gap:5px;
+    }
+
+    .metric,
+    .status-item {
+        min-height:61px;
+        padding:5px 2px;
+        border-radius:9px;
+    }
+
+    .metric-label {
+        font-size:7px;
+    }
+
+    .metric-value {
+        font-size:15px;
+        margin-top:4px;
+    }
+
+    .metric-sub {
+        font-size:7px;
+        margin-top:2px;
+    }
+
+    .status-icon {
+        font-size:13px;
+    }
+
+    .status-item small {
+        font-size:7px;
+        margin:3px 0;
+    }
+
+    .online,
+    .offline,
+    .error {
+        font-size:8px;
+    }
+
+    .section-heading {
+        flex:0 0 auto;
+        font-size:10px;
+        margin:0;
+    }
+
+    main > section.card:not(.monitoring-card) {
+        margin:0;
+    }
+
+    main > section.card:not(.monitoring-card):not(.chart-card) {
+        flex:1;
+        min-height:0;
+        padding:6px;
+        overflow:hidden;
+    }
+
+    .control-layout {
+        height:100%;
+        min-height:0;
+        grid-template-columns:1fr 1.05fr 1fr;
+        gap:7px;
+    }
+
+    .control-panel {
+        min-height:0;
+        padding:8px 6px;
+        border-radius:12px;
+    }
+
+    .control-panel h3 {
+        font-size:9px;
+        margin-bottom:7px;
+    }
+
+    .control-pad {
+        gap:6px;
+    }
+
+    .steering-panel .control-pad {
+        max-width:180px;
+    }
+
+    .drive-panel .control-pad {
+        max-width:240px;
+    }
+
+    .control-button {
+        min-height:55px;
+        font-size:24px;
+        border-radius:11px;
+    }
+
+    .control-button span {
+        font-size:8px;
+        margin-top:3px;
+    }
+
+    .center-control {
+        min-height:0;
+        gap:5px;
+    }
+
+    .stop-all {
+        min-height:31px;
+        padding:5px;
+        font-size:10px;
+        border-radius:8px;
+    }
+
+    .pwm-panel {
+        padding:5px 8px;
+        border-radius:9px;
+    }
+
+    .pwm-panel h3 {
+        font-size:8px;
+    }
+
+    .pwm-value {
+        font-size:22px;
+        margin:1px 0;
+    }
+
+    .pwm-label {
+        font-size:7px;
+        margin-top:1px;
+    }
+
+    .servo-grid {
+        grid-template-columns:1fr 1fr;
+        gap:5px;
+        min-height:0;
+    }
+
+    .servo-card {
+        padding:5px;
+        border-radius:9px;
+    }
+
+    .servo-card h3 {
+        font-size:8px;
+    }
+
+    .servo-angle {
+        font-size:18px;
+        margin:2px 0;
+    }
+
+    .servo-card p {
+        font-size:7px;
+        margin-top:2px;
+    }
+
+    .servo-info {
+        font-size:7px;
+    }
+
+    .command-info {
+        font-size:7px;
+        margin:3px 0 0;
+    }
+
+    .chart-card,
+    footer {
+        display:none !important;
+    }
+}
+
 /* FULLSCREEN */
 
 :fullscreen {
@@ -501,223 +864,20 @@ footer {
 }
 
 :fullscreen body {
+    width:100%;
     min-height:100vh;
 }
 
-/* TABLET */
-
-@media(max-width:900px) {
-    .monitoring-layout {
-        grid-template-columns:1fr;
+@media screen and (max-width:900px) and (orientation:landscape) {
+    :fullscreen body {
+        height:100dvh;
+        min-height:0;
+        overflow:hidden;
     }
 
-    .control-layout {
-        grid-template-columns:1fr 1fr;
-    }
-
-    .center-control {
-        grid-column:1/-1;
-        grid-row:1;
-    }
-
-    .steering-panel {
-        grid-column:1;
-        grid-row:2;
-    }
-
-    .drive-panel {
-        grid-column:2;
-        grid-row:2;
-    }
-
-    .steering-panel .control-pad {
-        max-width:260px;
-    }
-
-    .drive-panel .control-pad {
-        max-width:330px;
-    }
-}
-
-/* MOBILE */
-
-@media(max-width:600px) {
-    header {
-        padding:11px 13px;
-    }
-
-    .brand-icon {
-        width:39px;
-        height:39px;
-        font-size:21px;
-    }
-
-    .brand h1 {
-        font-size:19px;
-    }
-
-    .brand p {
-        font-size:8px;
-        letter-spacing:1px;
-    }
-
-    .fullscreen-btn {
-        padding:8px 10px;
-        font-size:9px;
-    }
-
-    main {
-        padding:10px 9px;
-    }
-
-    .section-heading {
-        font-size:12px;
-        margin:12px 0 8px;
-    }
-
-    .card {
-        padding:11px;
-        border-radius:15px;
-        margin-bottom:9px;
-    }
-
-    .monitoring-card {
-        padding:10px;
-    }
-
-    .monitoring-layout {
-        gap:10px;
-    }
-
-    .metrics {
-        gap:6px;
-    }
-
-    .metric {
-        padding:9px 6px;
-    }
-
-    .metric-label {
-        font-size:8px;
-    }
-
-    .metric-value {
-        font-size:17px;
-    }
-
-    .status-grid {
-        grid-template-columns:repeat(5,minmax(0,1fr));
-        gap:4px;
-    }
-
-    .status-item {
-        padding:8px 2px;
-    }
-
-    .status-icon {
-        font-size:15px;
-    }
-
-    .status-item small {
-        font-size:7px;
-    }
-
-    .online,.offline,.error {
-        font-size:8px;
-    }
-
-    .control-layout {
-        grid-template-columns:1fr;
-        gap:10px;
-    }
-
-    .center-control {
-        grid-column:1;
-        grid-row:1;
-    }
-
-    .steering-panel {
-        grid-column:1;
-        grid-row:2;
-    }
-
-    .drive-panel {
-        grid-column:1;
-        grid-row:3;
-    }
-
-    .control-panel {
-        padding:14px 11px;
-    }
-
-    .control-panel h3 {
-        margin-bottom:13px;
-    }
-
-    .steering-panel .control-pad {
-        max-width:260px;
-        gap:9px;
-    }
-
-    .drive-panel .control-pad {
-        max-width:340px;
-        gap:9px;
-    }
-
-    .control-button {
-        min-height:86px;
-        font-size:31px;
-        border-radius:17px;
-    }
-
-    .control-button span {
-        font-size:10px;
-        margin-top:5px;
-    }
-
-    .servo-grid {
-        grid-template-columns:1fr 1fr;
-    }
-
-    .servo-card {
-        padding:10px 8px;
-    }
-
-    .servo-angle {
-        font-size:24px;
-    }
-
-    .chart-wrap {
-        height:210px;
-    }
-
-    .monitor-footer {
-        flex-wrap:wrap;
-    }
-}
-
-/* LANDSCAPE HP */
-
-@media(orientation:landscape) and (max-height:600px) {
-    .control-layout {
-        gap:8px;
-    }
-
-    .control-panel {
-        padding:12px 9px;
-    }
-
-    .control-pad {
-        gap:8px;
-    }
-
-    .control-button {
-        min-height:75px;
-        font-size:27px;
-    }
-
-    .control-button span {
-        font-size:9px;
+    :fullscreen main {
+        height:calc(100dvh - 48px);
+        overflow:hidden;
     }
 }
 </style>
@@ -725,20 +885,25 @@ footer {
 
 <body>
 
+<!-- HEADER -->
+
 <header>
     <div class="brand">
         <div class="brand-icon">🦈</div>
+
         <div>
             <h1>SURVION</h1>
-            <p>TEAM 1 | SMART ROBOT CONTROL</p>
+            <p>TEAM 1 | IOT ROBOT CONTROL SYSTEM</p>
+
             <div class="connection offline" id="mqttConnection">
-                ● MQTT CONNECTING
+                ● MQTT SERVER OFFLINE
             </div>
         </div>
     </div>
 
     <div class="header-actions">
-        <button class="fullscreen-btn" id="fullscreenBtn"
+        <button class="fullscreen-btn"
+            id="fullscreenBtn"
             onclick="toggleFullscreen()">
             ⛶ FULL SCREEN
         </button>
@@ -749,12 +914,10 @@ footer {
 
 <!-- SYSTEM MONITORING -->
 
-
 <section class="card monitoring-card">
 
     <div class="monitoring-layout">
 
-        <!-- SUHU OBJEK -->
         <div class="monitor-block">
             <div class="metric">
                 <div class="metric-label">🌡️ SUHU OBJEK</div>
@@ -765,7 +928,6 @@ footer {
             </div>
         </div>
 
-        <!-- SUHU AMBIENT -->
         <div class="monitor-block">
             <div class="metric">
                 <div class="metric-label">🌤️ SUHU AMBIENT</div>
@@ -776,7 +938,6 @@ footer {
             </div>
         </div>
 
-        <!-- WAKTU RTC -->
         <div class="monitor-block">
             <div class="metric">
                 <div class="metric-label">🕒 WAKTU RTC</div>
@@ -789,7 +950,6 @@ footer {
             </div>
         </div>
 
-        <!-- MQTT -->
         <div class="monitor-block">
             <div class="status-item">
                 <div class="status-icon">☁️</div>
@@ -798,7 +958,6 @@ footer {
             </div>
         </div>
 
-        <!-- ESP32 -->
         <div class="monitor-block">
             <div class="status-item">
                 <div class="status-icon">📶</div>
@@ -807,7 +966,6 @@ footer {
             </div>
         </div>
 
-        <!-- MICROSD -->
         <div class="monitor-block">
             <div class="status-item">
                 <div class="status-icon">💾</div>
@@ -831,7 +989,7 @@ footer {
 
     <div class="control-layout">
 
-        <!-- STEERING: MAJU DAN MUNDUR -->
+        <!-- STEERING: FORWARD / REVERSE -->
 
         <div class="control-panel steering-panel">
             <h3>🎮 STEERING CONTROL</h3>
@@ -920,7 +1078,7 @@ footer {
 
         </div>
 
-        <!-- DRIVE: BELOK KIRI DAN KANAN -->
+        <!-- DRIVE: LEFT / RIGHT -->
 
         <div class="control-panel drive-panel">
             <h3>🚘 DRIVE CONTROL</h3>
@@ -1008,6 +1166,7 @@ let gripperAngle = 90;
 
 let activeMove = "stop";
 let servoTimer = null;
+
 let lastStatusAt = 0;
 let lastTelemetryAt = 0;
 
@@ -1023,13 +1182,12 @@ async function toggleFullscreen() {
 
             await document.documentElement.requestFullscreen();
 
-            if (screen.orientation &&
-                screen.orientation.lock) {
+            if (screen.orientation?.lock) {
 
                 try {
                     await screen.orientation.lock("landscape");
-                } catch (e) {
-                    console.log("Landscape lock tidak didukung",e);
+                } catch (error) {
+                    console.log("Orientasi landscape tidak didukung:",error);
                 }
 
             }
@@ -1038,8 +1196,7 @@ async function toggleFullscreen() {
 
             await document.exitFullscreen();
 
-            if (screen.orientation &&
-                screen.orientation.unlock) {
+            if (screen.orientation?.unlock) {
                 screen.orientation.unlock();
             }
 
@@ -1047,12 +1204,9 @@ async function toggleFullscreen() {
 
     } catch (error) {
 
-        console.error(error);
+        console.error("Fullscreen error:",error);
 
-        alert(
-            "Fullscreen tidak didukung browser ini. " +
-            "Coba gunakan Chrome atau Edge."
-        );
+        alert("Fullscreen tidak dapat diaktifkan. Coba gunakan Chrome.");
 
     }
 
@@ -1075,21 +1229,27 @@ document.addEventListener("fullscreenchange",function() {
 function connectMQTT() {
 
     if (typeof mqtt === "undefined") {
+
         document.getElementById("commandInfo").textContent =
             "Library MQTT gagal dimuat. Periksa koneksi internet.";
+
         setConnection(false);
+
         return;
+
     }
 
     const clientId = "SURVION_WEB_" +
         Math.random().toString(16).substring(2,10);
 
     mqttClient = mqtt.connect(MQTT_HOST, {
-        clientId,
+
+        clientId:clientId,
         clean:true,
         connectTimeout:10000,
         reconnectPeriod:3000,
         keepalive:30
+
     });
 
     mqttClient.on("connect",function() {
@@ -1103,13 +1263,24 @@ function connectMQTT() {
 
     });
 
-    mqttClient.on("reconnect",()=>setConnection(false));
-    mqttClient.on("offline",()=>setConnection(false));
-    mqttClient.on("close",()=>setConnection(false));
+    mqttClient.on("reconnect",function() {
+        setConnection(false);
+    });
+
+    mqttClient.on("offline",function() {
+        setConnection(false);
+    });
+
+    mqttClient.on("close",function() {
+        setConnection(false);
+    });
 
     mqttClient.on("error",function(error) {
+
         console.error("MQTT error:",error);
+
         setConnection(false);
+
     });
 
     mqttClient.on("message",function(topic,message) {
@@ -1117,10 +1288,15 @@ function connectMQTT() {
         let data;
 
         try {
+
             data = JSON.parse(message.toString());
-        } catch(e) {
-            console.error("JSON tidak valid",e);
+
+        } catch(error) {
+
+            console.error("JSON tidak valid:",error);
+
             return;
+
         }
 
         if(topic === TOPIC_TELEMETRY) {
@@ -1143,8 +1319,9 @@ function setConnection(connected) {
 
     const element = document.getElementById("mqttConnection");
 
-    element.textContent =
-        connected ? "● MQTT SERVER ONLINE" : "● MQTT SERVER OFFLINE";
+    element.textContent = connected
+        ? "● MQTT SERVER ONLINE"
+        : "● MQTT SERVER OFFLINE";
 
     element.className = connected
         ? "connection online"
@@ -1185,13 +1362,25 @@ function publishCommand(payload) {
 
 function startMove(direction,event) {
 
+    if(event) {
+
+        event.preventDefault();
+
+        try {
+            event.currentTarget.setPointerCapture(event.pointerId);
+        } catch(error) {}
+
+    }
+
     if(activeMove === direction) return;
 
     activeMove = direction;
 
     const sent = publishCommand({
+
         move:direction,
         pwm:pwm
+
     });
 
     document.getElementById("commandInfo").textContent =
@@ -1208,12 +1397,16 @@ function stopMove() {
     activeMove = "stop";
 
     const sent = publishCommand({
+
         move:"stop",
         pwm:0
+
     });
 
     document.getElementById("commandInfo").textContent =
-        sent ? "Motor dihentikan." : "Perintah STOP belum terkirim.";
+        sent
+        ? "Motor dihentikan."
+        : "Perintah STOP belum terkirim.";
 
 }
 
@@ -1222,8 +1415,10 @@ function emergencyStop() {
     activeMove = "stop";
 
     const sent = publishCommand({
+
         move:"stop",
         pwm:0
+
     });
 
     document.getElementById("commandInfo").textContent =
@@ -1242,8 +1437,10 @@ function changePWM(value) {
     if(activeMove !== "stop") {
 
         publishCommand({
+
             move:activeMove,
             pwm:pwm
+
         });
 
     }
@@ -1261,8 +1458,10 @@ function sendServoCommand() {
     servoTimer = setTimeout(function() {
 
         if(publishCommand({
+
             arm:armAngle,
             gripper:gripperAngle
+
         })) {
 
             document.getElementById("servoInfo").textContent =
@@ -1297,18 +1496,24 @@ function changeGripper(value) {
 }
 
 // =======================================
-// TEMPERATURE CHART - SUHU OBJEK
+// TEMPERATURE CHART
+// SUHU OBJEK TERHADAP WAKTU RTC
 // =======================================
 
 const chart = new Chart(
     document.getElementById("temperatureChart"),
     {
+
         type:"line",
 
         data:{
+
             labels:[],
+
             datasets:[
+
                 {
+
                     label:"Suhu Objek",
                     data:[],
                     borderColor:"#087fe5",
@@ -1318,11 +1523,15 @@ const chart = new Chart(
                     pointHoverRadius:5,
                     tension:.35,
                     fill:true
+
                 }
+
             ]
+
         },
 
         options:{
+
             responsive:true,
             maintainAspectRatio:false,
             animation:false,
@@ -1333,38 +1542,55 @@ const chart = new Chart(
             },
 
             plugins:{
+
                 legend:{
+
                     position:"top",
+
                     labels:{
                         boxWidth:10,
                         font:{size:10}
                     }
+
                 }
+
             },
 
             scales:{
+
                 y:{
+
                     title:{
                         display:true,
                         text:"Suhu Objek (°C)"
                     },
+
                     ticks:{
                         font:{size:9}
                     }
+
                 },
 
                 x:{
+
                     title:{
                         display:true,
                         text:"Waktu RTC"
                     },
+
                     ticks:{
-                        font:{size:9},
+                        font:{
+                            size:9
+                        },
                         maxTicksLimit:10
                     }
+
                 }
+
             }
+
         }
+
     }
 );
 
@@ -1417,18 +1643,18 @@ function updateTelemetry(data) {
 
         lastTelemetryAt = Date.now();
 
-        setDeviceStatus("stMLX",true);
-
     }
 
     if(validObject) {
 
         chart.data.labels.push(time);
+
         chart.data.datasets[0].data.push(objectTemp);
 
         if(chart.data.labels.length > 60) {
 
             chart.data.labels.shift();
+
             chart.data.datasets[0].data.shift();
 
         }
@@ -1436,12 +1662,10 @@ function updateTelemetry(data) {
         chart.update("none");
 
         document.getElementById("sampleInfo").textContent =
-            chart.data.labels.length + " sampel suhu objek diterima.";
+            chart.data.labels.length +
+            " sampel suhu objek diterima.";
 
     }
-
-    document.getElementById("lastUpdate").textContent =
-        new Date().toLocaleTimeString("id-ID");
 
 }
 
@@ -1489,8 +1713,7 @@ function setDeviceStatus(id,value) {
 function updateStatus(data) {
 
     setDeviceStatus("stWifi",data.wifi);
-    setDeviceStatus("stRTC",data.rtc);
-    setDeviceStatus("stMLX",data.mlx90614);
+
     setDeviceStatus("stSD",data.microsd);
 
     lastStatusAt = Date.now();
@@ -1506,9 +1729,15 @@ function sendHeartbeat() {
     if(mqttClient && mqttClient.connected) {
 
         mqttClient.publish(
+
             TOPIC_DASHBOARD,
-            JSON.stringify({online:true}),
+
+            JSON.stringify({
+                online:true
+            }),
+
             {qos:0,retain:false}
+
         );
 
     }
@@ -1526,14 +1755,20 @@ setInterval(function() {
     if(lastStatusAt && Date.now()-lastStatusAt > 10000) {
 
         setDeviceStatus("stWifi",false);
-        setDeviceStatus("stRTC",false);
+
         setDeviceStatus("stSD",false);
 
     }
 
     if(lastTelemetryAt && Date.now()-lastTelemetryAt > 10000) {
 
-        setDeviceStatus("stMLX",false);
+        document.getElementById("objectTemp").textContent = "--";
+
+        document.getElementById("ambientTemp").textContent = "--";
+
+        document.getElementById("rtcTime").textContent = "--:--:--";
+
+        document.getElementById("rtcDate").textContent = "Data terputus";
 
     }
 
@@ -1547,7 +1782,9 @@ window.addEventListener("blur",stopMove);
 
 document.addEventListener("visibilitychange",function() {
 
-    if(document.hidden) stopMove();
+    if(document.hidden) {
+        stopMove();
+    }
 
 });
 
@@ -1556,9 +1793,16 @@ window.addEventListener("beforeunload",function() {
     if(mqttClient && mqttClient.connected) {
 
         mqttClient.publish(
+
             TOPIC_COMMAND,
-            JSON.stringify({move:"stop",pwm:0}),
+
+            JSON.stringify({
+                move:"stop",
+                pwm:0
+            }),
+
             {qos:0,retain:false}
+
         );
 
     }
@@ -1575,3 +1819,4 @@ connectMQTT();
 
 </body>
 </html>
+    
